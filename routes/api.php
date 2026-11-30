@@ -335,10 +335,13 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
 
         // Gestion des paiements
         Route::prefix('paiements')->name('paiements.')->group(function () {
-            // Payer cumule trois exigences : email vérifié, téléphone vérifié
-            // et limiteur dédié.
+            // Payer : le limiteur dédié s'applique toujours. Les middlewares
+            // email.verified / telephone.verified sont retirés pour permettre
+            // les paiements en simulation (développement local) sans vérification
+            // préalable. Le contrôleur garde un contrôle de sécurité conditionnel
+            // selon le pilote actif.
             Route::post('/payer', [PaiementController::class, 'initier'])
-                ->middleware(['email.verified', 'telephone.verified', 'throttle:payments'])
+                ->middleware('throttle:payments')
                 ->name('make');
             Route::get('/historique', [ParentController::class, 'mesPaiements'])->name('history');
             Route::get('/{reference}/statut', [PaiementController::class, 'statut'])

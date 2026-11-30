@@ -1103,18 +1103,18 @@ const elevesFiltres = computed(() => {
 
 const peutPayer = computed(
   () =>
-    emailVerified.value &&
-    telephoneVerified.value &&
+    (!paiementConfig.email_requis || emailVerified.value) &&
+    (!paiementConfig.telephone_requis || telephoneVerified.value) &&
     paiementConfig.chargee &&
     paiementConfig.disponible,
 )
 
 const paiementButtonTitle = computed(() => {
-  if (!emailVerified.value) {
+  if (paiementConfig.email_requis && !emailVerified.value) {
     return 'Vérifiez votre email pour effectuer un paiement.'
   }
 
-  if (!telephoneVerified.value) {
+  if (paiementConfig.telephone_requis && !telephoneVerified.value) {
     return 'Vérifiez votre numéro de téléphone pour effectuer un paiement.'
   }
 
@@ -1863,12 +1863,12 @@ async function actualiserPaiement(paiement) {
 }
 
 async function makePaiement() {
-  if (!emailVerified.value) {
+  if (paiementConfig.email_requis && !emailVerified.value) {
     setFeedback('Vérifiez votre adresse email avant d’effectuer un paiement.', 'error')
     return
   }
 
-  if (!telephoneVerified.value) {
+  if (paiementConfig.telephone_requis && !telephoneVerified.value) {
     setFeedback('Vérifiez votre numéro de téléphone avant d’effectuer un paiement.', 'error')
     openPhonePanel()
     return

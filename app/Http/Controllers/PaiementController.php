@@ -71,17 +71,20 @@ class PaiementController extends Controller
             $message = 'Le paiement en ligne est momentanément indisponible.';
         }
 
+        $simulation = $driver === 'simulation';
+
         return response()->json([
             // Un pilote inconnu est exposé comme « indisponible ».
             'driver' => in_array($driver, ['simulation', 'cinetpay'], true) ? $driver : 'indisponible',
-            'simulation' => $driver === 'simulation',
+            'simulation' => $simulation,
             'disponible' => $disponible,
             'devise' => (string) config('schoolpay.paiement.devise', 'XOF'),
             'montant_min' => (int) config('schoolpay.paiement.montant_min', 1000),
             'montant_max' => (int) config('schoolpay.paiement.montant_max', 2500000),
-            // Le paiement exige toujours un email et un téléphone vérifiés.
-            'email_requis' => true,
-            'telephone_requis' => true,
+            // En mode simulation (développement local), l'email et le téléphone
+            // n'ont pas à être vérifiés pour permettre les tests.
+            'email_requis' => ! $simulation,
+            'telephone_requis' => ! $simulation,
             'message' => $message,
         ]);
     }
@@ -120,10 +123,13 @@ class PaiementController extends Controller
         ]);
 
         $parent = $request->user();
+        $simulation = config('schoolpay.paiement.driver') === 'simulation';
 
         // Défense en profondeur : les middlewares sont contournables si une
-        // nouvelle route oublie de les déclarer.
-        if (! $parent->hasVerifiedEmail() || ! $parent->hasVerifiedTelephone()) {
+        // nouvelle route oublie de les déclarer. En mode simulation (local),
+        // l'email et le téléphone n'ont pas à être vérifiés pour permettre
+        // les tests de paiement sans contrainte.
+        if (! $simulation && (! $parent->hasVerifiedEmail() || ! $parent->hasVerifiedTelephone())) {
             throw ValidationException::withMessages([
                 'paiement' => ['Votre email et votre téléphone doivent être vérifiés avant tout paiement.'],
             ]);
