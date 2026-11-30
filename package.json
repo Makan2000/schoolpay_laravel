@@ -1,0 +1,26 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "test:e2e": "playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.64.1",
+        "autoprefixer": "^10.5.0",
+        "axios": "^1.15.1",
+        "laravel-vite-plugin": "^3.0",
+        "postcss": "^8.5.10",
+        "tailwindcss": "^4.2.2",
+        "vite": "^8.0"
+    },
+    "dependencies": {
+        "@tailwindcss/forms": "^0.5.11",
+        "@vitejs/plugin-vue": "^6.0.10",
+        "@vueuse/core": "^14.2.1",
+        "pinia": "^3.0.4",
+        "vue": "^3.5.32",
+        "vue-router": "^4.5.1"
+    }
+}

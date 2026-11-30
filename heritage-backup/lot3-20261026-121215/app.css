@@ -1,0 +1,546 @@
+:root {
+    --sp-ivory: #f7f2e8;
+    --sp-ivory-soft: #fbf8f1;
+    --sp-paper: #fffdf8;
+    --sp-navy: #10233f;
+    --sp-navy-soft: #1b3558;
+    --sp-gold: #c6a15b;
+    --sp-gold-dark: #8a6a2f;
+    --sp-gold-soft: rgba(198, 161, 91, 0.16);
+    --sp-ink: #14233b;
+    --sp-muted: #746b5d;
+    --sp-line: rgba(16, 35, 63, 0.12);
+    --sp-line-soft: rgba(16, 35, 63, 0.08);
+    --sp-green: #1f6f5c;
+    --sp-green-soft: #e7f1ea;
+    --sp-red: #b33a2b;
+    --sp-red-soft: #fdecea;
+    --sp-neutral-soft: #e7e0d4;
+    --sp-ivory-warm: #f3eee4;
+    --sp-info-soft: #eef3f8;
+    --sp-shadow: 0 22px 60px rgba(16, 35, 63, 0.09);
+    --sp-shadow-soft: 0 12px 28px rgba(16, 35, 63, 0.06);
+    --sp-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+    /* Rayons */
+    --sp-radius-sm: 10px;
+    --sp-radius-md: 12px;
+    --sp-radius-lg: 20px;
+    --sp-radius-xl: 24px;
+    --sp-radius-pill: 999px;
+
+    /* Empilement */
+    --sp-z-appbar: 50;
+    --sp-z-overlay: 60;
+    --sp-z-toast: 70;
+
+    /* Surfaces Héritage */
+    --sp-card-border: rgba(16, 35, 63, 0.16);
+    --sp-card-shadow: 0 22px 60px rgba(16, 35, 63, 0.08);
+    --sp-card-bg: linear-gradient(180deg, #fffdf8 0%, #fbf8f1 100%);
+    --sp-hero-bg:
+        radial-gradient(circle at 92% 8%, rgba(198, 161, 91, 0.16), transparent 34%),
+        linear-gradient(135deg, #fffdf8 0%, #fbf6ec 70%, #f7f0e4 100%);
+    --sp-stat-bg:
+        radial-gradient(circle at 92% 10%, rgba(198, 161, 91, 0.14), transparent 40%),
+        linear-gradient(160deg, #fffdf8 0%, #fbf8f1 100%);
+
+    /* Focus */
+    --sp-focus-ring: 3px solid rgba(198, 161, 91, 0.48);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--sp-ink);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(198, 161, 91, 0.18), transparent 28%),
+        radial-gradient(circle at 88% 92%, rgba(16, 35, 63, 0.08), transparent 30%),
+        linear-gradient(135deg, #fbf8f1 0%, #f4efe5 55%, #efe7d9 100%);
+    color: var(--sp-ink);
+}
+
+::selection {
+    background: rgba(198, 161, 91, 0.28);
+    color: var(--sp-navy);
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ===== Fondations UI Héritage ===== */
+/* Toutes les pages Héritage portent la classe .sp-ui. Les pages legacy
+   (authentification et reçus publics) restent volontairement isolées. */
+
+body .sp-ui .primary-button,
+body .sp-ui .secondary-button,
+body .sp-ui .ghost-button,
+body .sp-ui .danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--sp-radius-md);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        opacity 180ms ease;
+}
+
+body .sp-ui .primary-button {
+    border-color: rgba(198, 161, 91, 0.75);
+    background: var(--sp-navy);
+    color: var(--sp-paper);
+    box-shadow: 0 10px 24px rgba(16, 35, 63, 0.18);
+}
+
+body .sp-ui .secondary-button {
+    border-color: rgba(16, 35, 63, 0.22);
+    background: var(--sp-paper);
+    color: var(--sp-navy);
+    box-shadow: 0 6px 16px rgba(16, 35, 63, 0.07);
+}
+
+body .sp-ui .ghost-button {
+    border-color: rgba(16, 35, 63, 0.14);
+    background: #f3eee4;
+    color: var(--sp-navy);
+}
+
+body .sp-ui .danger-button {
+    border-color: rgba(179, 58, 43, 0.18);
+    background: var(--sp-red-soft);
+    color: var(--sp-red);
+}
+
+body .sp-ui .compact-button {
+    padding: 8px 12px;
+    border-radius: var(--sp-radius-sm);
+    font-size: 0.8rem;
+}
+
+body .sp-ui .primary-button:hover:not(:disabled),
+body .sp-ui .secondary-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(16, 35, 63, 0.16);
+}
+
+body .sp-ui .ghost-button:hover:not(:disabled) {
+    background: #ece4d7;
+}
+
+body .sp-ui .danger-button:hover:not(:disabled) {
+    background: #f6d3ce;
+}
+
+body .sp-ui button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Surfaces de cartes */
+body .sp-ui .hero-card,
+body .sp-ui .panel,
+body .sp-ui .stat-card {
+    border: 1px solid var(--sp-card-border);
+    box-shadow: var(--sp-card-shadow);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body .sp-ui .hero-card {
+    border-radius: var(--sp-radius-xl);
+    background: var(--sp-hero-bg);
+}
+
+body .sp-ui .panel {
+    border-radius: var(--sp-radius-lg);
+    background: var(--sp-card-bg);
+}
+
+body .sp-ui .stat-card {
+    border-radius: var(--sp-radius-lg);
+    background: var(--sp-stat-bg);
+    color: var(--sp-ink);
+}
+
+body .sp-ui .stat-card.teal,
+body .sp-ui .stat-card.violet,
+body .sp-ui .stat-card.ivory {
+    background: var(--sp-stat-bg);
+}
+
+body .sp-ui .stat-card.blue {
+    background:
+        radial-gradient(circle at 92% 10%, rgba(16, 35, 63, 0.09), transparent 40%),
+        linear-gradient(160deg, #fffdf8 0%, #f6f1e7 100%);
+}
+
+body .sp-ui .stat-card.gold {
+    background:
+        radial-gradient(circle at 92% 10%, rgba(198, 161, 91, 0.2), transparent 40%),
+        linear-gradient(160deg, #fffdf8 0%, #faf3e4 100%);
+}
+
+body .sp-ui .stat-card.dark {
+    background: linear-gradient(135deg, var(--sp-navy), var(--sp-navy-soft));
+    color: var(--sp-paper);
+}
+
+body .sp-ui .stat-card.dark .stat-label,
+body .sp-ui .stat-card.dark strong,
+body .sp-ui .stat-card.dark p,
+body .sp-ui .stat-card.dark small {
+    color: var(--sp-paper);
+}
+
+body .sp-ui .stat-card .stat-label {
+    color: var(--sp-gold-dark);
+}
+
+body .sp-ui .stat-card p {
+    color: var(--sp-muted);
+}
+
+body .sp-ui .stat-card.dark p,
+body .sp-ui .stat-card.dark .stat-label {
+    color: rgba(255, 253, 248, 0.78);
+}
+
+body .sp-ui .field-group {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+body .sp-ui .field-group > span {
+    color: var(--sp-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* Messages de retour */
+body .sp-ui .feedback-banner {
+    margin: 20px 0 0;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+body .sp-ui .feedback-banner.success {
+    background: var(--sp-green-soft);
+    color: var(--sp-green);
+}
+
+body .sp-ui .feedback-banner.error {
+    background: var(--sp-red-soft);
+    color: var(--sp-red);
+}
+
+/* Focus clavier unifié */
+body .sp-ui :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--sp-focus-ring);
+    outline-offset: 2px;
+}
+
+/* Respect global des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    body .sp-ui *,
+    body .sp-ui *::before,
+    body .sp-ui *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== Système d'icônes des boutons ===== */
+.app-icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex: 0 0 auto;
+    stroke-width: 1.8;
+    vertical-align: -0.16em;
+}
+
+.has-icon.has-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+}
+
+.has-icon.has-icon .app-icon {
+    width: 1em;
+    height: 1em;
+}
+
+.button-link.has-icon.has-icon {
+    display: flex;
+    justify-content: center;
+}
+
+.icon-button.icon-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem !important;
+    min-width: 2.35rem !important;
+    height: 2.35rem;
+    padding: 0 !important;
+    border-radius: 10px;
+    line-height: 1;
+}
+
+.icon-button.icon-button .app-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.icon-button.icon-button {
+    overflow: hidden;
+}
+
+.icon-button.icon-button .btn-label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.icon-button.icon-button:disabled {
+    cursor: not-allowed;
+}
+
+.icon-button.icon-button:focus-visible {
+    outline: 2px solid var(--sp-gold);
+    outline-offset: 2px;
+}
+
+.is-spinning {
+    animation: app-icon-spin 900ms linear infinite;
+}
+
+@keyframes app-icon-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-spinning {
+        animation: none;
+    }
+}
+
+/* ===== Lot 2 — Cohérence des composants secondaires ===== */
+
+/* États vides et de chargement */
+body .sp-ui .empty-state {
+    padding: 28px 16px;
+    color: var(--sp-muted);
+    text-align: center;
+    font-weight: 600;
+}
+
+body .sp-ui .empty-state[role="status"] {
+    color: var(--sp-navy-soft);
+}
+
+body .sp-ui .loading-spinner {
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid rgba(16, 35, 63, 0.16);
+    border-top-color: var(--sp-gold);
+    border-radius: 50%;
+    animation: app-icon-spin 900ms linear infinite;
+    vertical-align: middle;
+}
+
+/* Barres de filtres */
+body .sp-ui .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+body .sp-ui .filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+body .sp-ui .filter-panel .panel-head {
+    margin-bottom: 12px;
+}
+
+/* Badges et jetons de statut */
+body .sp-ui .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--sp-line);
+    border-radius: var(--sp-radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+body .sp-ui .status-chip.success,
+body .sp-ui .status-chip.paye,
+body .sp-ui .status-chip.valide {
+    background: var(--sp-green-soft);
+    color: var(--sp-green);
+    border-color: rgba(31, 111, 92, 0.22);
+}
+
+body .sp-ui .status-chip.warning,
+body .sp-ui .status-chip.a_venir,
+body .sp-ui .status-chip.partielle {
+    background: #f3eee4;
+    color: var(--sp-gold-dark);
+    border-color: rgba(138, 106, 47, 0.22);
+}
+
+body .sp-ui .status-chip.error,
+body .sp-ui .status-chip.impayee,
+body .sp-ui .status-chip.en_retard,
+body .sp-ui .status-chip.echoue {
+    background: var(--sp-red-soft);
+    color: var(--sp-red);
+    border-color: rgba(179, 58, 43, 0.22);
+}
+
+body .sp-ui .status-chip.neutral,
+body .sp-ui .status-chip.non_facturee,
+body .sp-ui .status-chip.sans_echeance {
+    background: #e7e0d4;
+    color: var(--sp-muted);
+    border-color: rgba(116, 107, 93, 0.22);
+}
+
+body .sp-ui .status-chip.info {
+    background: #eef3f8;
+    color: var(--sp-navy-soft);
+    border-color: rgba(27, 53, 88, 0.22);
+}
+
+/* Tableaux */
+body .sp-ui .table-shell {
+    max-width: 100%;
+    margin-top: 16px;
+    overflow: auto;
+    border-radius: var(--sp-radius-md);
+    scrollbar-gutter: stable;
+}
+
+body .sp-ui .table-shell table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+body .sp-ui .table-shell th,
+body .sp-ui .table-shell td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--sp-line-soft);
+}
+
+body .sp-ui .table-shell th {
+    background: var(--sp-ivory-soft);
+    color: var(--sp-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+body .sp-ui .table-shell td {
+    overflow-wrap: anywhere;
+    color: var(--sp-ink);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+/* Panneaux et cartes : rayons cohérents */
+body .sp-ui .panel,
+body .sp-ui .record-card,
+body .sp-ui .payment-row,
+body .sp-ui .student-card,
+body .sp-ui .fee-child-card {
+    border-radius: var(--sp-radius-lg);
+}
+
+/* Chip compteur */
+body .sp-ui .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--sp-line);
+    border-radius: var(--sp-radius-pill);
+    background: var(--sp-ivory-soft);
+    color: var(--sp-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* Petits écrans : tableaux défilants */
+@media (max-width: 720px) {
+    body .sp-ui .filters-grid {
+        grid-template-columns: 1fr;
+    }
+}

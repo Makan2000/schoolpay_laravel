@@ -1,0 +1,1016 @@
+/* =====================================================================
+   Styles globaux de l'application SchoolPay.
+
+   Ce fichier contient :
+     - les variables CSS (couleurs, rayons, ombres, typographie, z-index) ;
+     - les fondations (boîte, typographie, sélection, boutons natifs) ;
+     - les classes utilitaires (.visually-hidden) ;
+     - les fondations UI Héritage (.sp-ui) partagées par les pages modernes ;
+     - le système d'icônes et d'infobulles ;
+     - la couche de finition des tableaux de bord et de leurs sous-pages.
+
+   Les pages legacy (authentification, reçus publics) restent isolées : elles
+   n'appliquent pas la classe .sp-ui et conservent leurs styles propres.
+
+   Les pages Vue scoped portent leurs propres styles ; ce fichier ne contient
+   que ce qui est partagé ou global.
+   ===================================================================== */
+:root {
+    --sp-ivory: #f7f2e8;
+    --sp-ivory-soft: #fbf8f1;
+    --sp-paper: #fffdf8;
+    --sp-navy: #10233f;
+    --sp-navy-soft: #1b3558;
+    --sp-gold: #c6a15b;
+    --sp-gold-dark: #8a6a2f;
+    --sp-gold-soft: rgba(198, 161, 91, 0.16);
+    --sp-ink: #14233b;
+    --sp-muted: #746b5d;
+    --sp-line: rgba(16, 35, 63, 0.12);
+    --sp-line-soft: rgba(16, 35, 63, 0.08);
+    --sp-green: #1f6f5c;
+    --sp-green-soft: #e7f1ea;
+    --sp-red: #b33a2b;
+    --sp-red-soft: #fdecea;
+    --sp-neutral-soft: #e7e0d4;
+    --sp-ivory-warm: #f3eee4;
+    --sp-info-soft: #eef3f8;
+    --sp-shadow: 0 22px 60px rgba(16, 35, 63, 0.09);
+    --sp-shadow-soft: 0 12px 28px rgba(16, 35, 63, 0.06);
+    --sp-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+    /* Rayons */
+    --sp-radius-sm: 10px;
+    --sp-radius-md: 12px;
+    --sp-radius-lg: 20px;
+    --sp-radius-xl: 24px;
+    --sp-radius-pill: 999px;
+
+    /* Empilement */
+    --sp-z-appbar: 50;
+    --sp-z-overlay: 60;
+    --sp-z-toast: 70;
+
+    /* Surfaces Héritage */
+    --sp-card-border: rgba(16, 35, 63, 0.16);
+    --sp-card-shadow: 0 22px 60px rgba(16, 35, 63, 0.08);
+    --sp-card-bg: linear-gradient(180deg, #fffdf8 0%, #fbf8f1 100%);
+    --sp-hero-bg:
+        radial-gradient(circle at 92% 8%, rgba(198, 161, 91, 0.16), transparent 34%),
+        linear-gradient(135deg, #fffdf8 0%, #fbf6ec 70%, #f7f0e4 100%);
+    --sp-stat-bg:
+        radial-gradient(circle at 92% 10%, rgba(198, 161, 91, 0.14), transparent 40%),
+        linear-gradient(160deg, #fffdf8 0%, #fbf8f1 100%);
+
+    /* Focus */
+    --sp-focus-ring: 3px solid rgba(198, 161, 91, 0.48);
+}
+
+/* Fondations : remise à zéro de la boîte et typographie de base. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--sp-ink);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(198, 161, 91, 0.18), transparent 28%),
+        radial-gradient(circle at 88% 92%, rgba(16, 35, 63, 0.08), transparent 30%),
+        linear-gradient(135deg, #fbf8f1 0%, #f4efe5 55%, #efe7d9 100%);
+    color: var(--sp-ink);
+}
+
+::selection {
+    background: rgba(198, 161, 91, 0.28);
+    color: var(--sp-navy);
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ===== Fondations UI Héritage ===== */
+/* Toutes les pages Héritage portent la classe .sp-ui. Les pages legacy
+   (authentification et reçus publics) restent volontairement isolées. */
+
+body .sp-ui .primary-button,
+body .sp-ui .secondary-button,
+body .sp-ui .ghost-button,
+body .sp-ui .danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--sp-radius-md);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        opacity 180ms ease;
+}
+
+body .sp-ui .primary-button {
+    border-color: rgba(198, 161, 91, 0.75);
+    background: var(--sp-navy);
+    color: var(--sp-paper);
+    box-shadow: 0 10px 24px rgba(16, 35, 63, 0.18);
+}
+
+body .sp-ui .secondary-button {
+    border-color: rgba(16, 35, 63, 0.22);
+    background: var(--sp-paper);
+    color: var(--sp-navy);
+    box-shadow: 0 6px 16px rgba(16, 35, 63, 0.07);
+}
+
+body .sp-ui .ghost-button {
+    border-color: rgba(16, 35, 63, 0.14);
+    background: #f3eee4;
+    color: var(--sp-navy);
+}
+
+body .sp-ui .danger-button {
+    border-color: rgba(179, 58, 43, 0.18);
+    background: var(--sp-red-soft);
+    color: var(--sp-red);
+}
+
+body .sp-ui .compact-button {
+    padding: 8px 12px;
+    border-radius: var(--sp-radius-sm);
+    font-size: 0.8rem;
+}
+
+body .sp-ui .primary-button:hover:not(:disabled),
+body .sp-ui .secondary-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(16, 35, 63, 0.16);
+}
+
+body .sp-ui .ghost-button:hover:not(:disabled) {
+    background: #ece4d7;
+}
+
+body .sp-ui .danger-button:hover:not(:disabled) {
+    background: #f6d3ce;
+}
+
+body .sp-ui button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Surfaces de cartes */
+body .sp-ui .hero-card,
+body .sp-ui .panel,
+body .sp-ui .stat-card {
+    border: 1px solid var(--sp-card-border);
+    box-shadow: var(--sp-card-shadow);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body .sp-ui .hero-card {
+    border-radius: var(--sp-radius-xl);
+    background: var(--sp-hero-bg);
+}
+
+body .sp-ui .panel {
+    border-radius: var(--sp-radius-lg);
+    background: var(--sp-card-bg);
+}
+
+body .sp-ui .stat-card {
+    border-radius: var(--sp-radius-lg);
+    background: var(--sp-stat-bg);
+    color: var(--sp-ink);
+}
+
+body .sp-ui .stat-card.teal,
+body .sp-ui .stat-card.violet,
+body .sp-ui .stat-card.ivory {
+    background: var(--sp-stat-bg);
+}
+
+body .sp-ui .stat-card.blue {
+    background:
+        radial-gradient(circle at 92% 10%, rgba(16, 35, 63, 0.09), transparent 40%),
+        linear-gradient(160deg, #fffdf8 0%, #f6f1e7 100%);
+}
+
+body .sp-ui .stat-card.gold {
+    background:
+        radial-gradient(circle at 92% 10%, rgba(198, 161, 91, 0.2), transparent 40%),
+        linear-gradient(160deg, #fffdf8 0%, #faf3e4 100%);
+}
+
+body .sp-ui .stat-card.dark {
+    background: linear-gradient(135deg, var(--sp-navy), var(--sp-navy-soft));
+    color: var(--sp-paper);
+}
+
+body .sp-ui .stat-card.dark .stat-label,
+body .sp-ui .stat-card.dark strong,
+body .sp-ui .stat-card.dark p,
+body .sp-ui .stat-card.dark small {
+    color: var(--sp-paper);
+}
+
+body .sp-ui .stat-card .stat-label {
+    color: var(--sp-gold-dark);
+}
+
+body .sp-ui .stat-card p {
+    color: var(--sp-muted);
+}
+
+body .sp-ui .stat-card.dark p,
+body .sp-ui .stat-card.dark .stat-label {
+    color: rgba(255, 253, 248, 0.78);
+}
+
+body .sp-ui .field-group {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+body .sp-ui .field-group > span {
+    color: var(--sp-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* Messages de retour */
+body .sp-ui .feedback-banner {
+    margin: 20px 0 0;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+body .sp-ui .feedback-banner.success {
+    background: var(--sp-green-soft);
+    color: var(--sp-green);
+}
+
+body .sp-ui .feedback-banner.error {
+    background: var(--sp-red-soft);
+    color: var(--sp-red);
+}
+
+/* Focus clavier unifié */
+body .sp-ui :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--sp-focus-ring);
+    outline-offset: 2px;
+}
+
+/* Respect global des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    body .sp-ui *,
+    body .sp-ui *::before,
+    body .sp-ui *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== Système d'icônes des boutons ===== */
+.app-icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex: 0 0 auto;
+    stroke-width: 1.8;
+    vertical-align: -0.16em;
+}
+
+.has-icon.has-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+}
+
+.has-icon.has-icon .app-icon {
+    width: 1em;
+    height: 1em;
+}
+
+.button-link.has-icon.has-icon {
+    display: flex;
+    justify-content: center;
+}
+
+.icon-button.icon-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem !important;
+    min-width: 2.35rem !important;
+    height: 2.35rem;
+    padding: 0 !important;
+    border-radius: 10px;
+    line-height: 1;
+}
+
+.icon-button.icon-button .app-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.icon-button.icon-button {
+    overflow: hidden;
+}
+
+.icon-button.icon-button .btn-label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.icon-button.icon-button:disabled {
+    cursor: not-allowed;
+}
+
+.icon-button.icon-button:focus-visible {
+    outline: 2px solid var(--sp-gold);
+    outline-offset: 2px;
+}
+
+.is-spinning {
+    animation: app-icon-spin 900ms linear infinite;
+}
+
+@keyframes app-icon-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-spinning {
+        animation: none;
+    }
+}
+
+/* ===== Infobulles modernes des boutons icônes ===== */
+.sp-tooltip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 240px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(16, 35, 63, 0.92);
+    color: #fffdf8;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+    box-shadow: 0 12px 28px rgba(16, 35, 63, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 120ms ease, transform 120ms ease;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.sp-tooltip.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Lot 2 — Cohérence des composants secondaires ===== */
+
+/* États vides et de chargement */
+body .sp-ui .empty-state {
+    padding: 28px 16px;
+    color: var(--sp-muted);
+    text-align: center;
+    font-weight: 600;
+}
+
+body .sp-ui .empty-state[role="status"] {
+    color: var(--sp-navy-soft);
+}
+
+body .sp-ui .loading-spinner {
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid rgba(16, 35, 63, 0.16);
+    border-top-color: var(--sp-gold);
+    border-radius: 50%;
+    animation: app-icon-spin 900ms linear infinite;
+    vertical-align: middle;
+}
+
+/* Barres de filtres */
+body .sp-ui .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+body .sp-ui .filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+body .sp-ui .filter-panel .panel-head {
+    margin-bottom: 12px;
+}
+
+/* Badges et jetons de statut */
+body .sp-ui .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--sp-line);
+    border-radius: var(--sp-radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+body .sp-ui .status-chip.success,
+body .sp-ui .status-chip.paye,
+body .sp-ui .status-chip.valide {
+    background: var(--sp-green-soft);
+    color: var(--sp-green);
+    border-color: rgba(31, 111, 92, 0.22);
+}
+
+body .sp-ui .status-chip.warning,
+body .sp-ui .status-chip.a_venir,
+body .sp-ui .status-chip.partielle {
+    background: #f3eee4;
+    color: var(--sp-gold-dark);
+    border-color: rgba(138, 106, 47, 0.22);
+}
+
+body .sp-ui .status-chip.error,
+body .sp-ui .status-chip.impayee,
+body .sp-ui .status-chip.en_retard,
+body .sp-ui .status-chip.echoue {
+    background: var(--sp-red-soft);
+    color: var(--sp-red);
+    border-color: rgba(179, 58, 43, 0.22);
+}
+
+body .sp-ui .status-chip.neutral,
+body .sp-ui .status-chip.non_facturee,
+body .sp-ui .status-chip.sans_echeance {
+    background: #e7e0d4;
+    color: var(--sp-muted);
+    border-color: rgba(116, 107, 93, 0.22);
+}
+
+body .sp-ui .status-chip.info {
+    background: #eef3f8;
+    color: var(--sp-navy-soft);
+    border-color: rgba(27, 53, 88, 0.22);
+}
+
+/* Tableaux */
+body .sp-ui .table-shell {
+    max-width: 100%;
+    margin-top: 16px;
+    overflow: auto;
+    border-radius: var(--sp-radius-md);
+    scrollbar-gutter: stable;
+}
+
+body .sp-ui .table-shell table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+body .sp-ui .table-shell th,
+body .sp-ui .table-shell td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--sp-line-soft);
+}
+
+body .sp-ui .table-shell th {
+    background: var(--sp-ivory-soft);
+    color: var(--sp-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+body .sp-ui .table-shell td {
+    overflow-wrap: anywhere;
+    color: var(--sp-ink);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+/* Panneaux et cartes : rayons cohérents */
+body .sp-ui .panel,
+body .sp-ui .record-card,
+body .sp-ui .payment-row,
+body .sp-ui .student-card,
+body .sp-ui .fee-child-card {
+    border-radius: var(--sp-radius-lg);
+}
+
+/* Chip compteur */
+body .sp-ui .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--sp-line);
+    border-radius: var(--sp-radius-pill);
+    background: var(--sp-ivory-soft);
+    color: var(--sp-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* Petits écrans : tableaux défilants */
+@media (max-width: 720px) {
+    body .sp-ui .filters-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================================
+   Refonte visuelle — tableaux de bord parent et superadmin
+   ---------------------------------------------------------------------
+   Couche de finition appliquée aux tableaux de bord parent et superadmin
+   ainsi qu'à leurs sous-pages (élèves, factures, frais, journal, relances,
+   rapports, reçus). Les pages Héritage (reçus publics, authentification)
+   ne sont pas touchées.
+
+   Les sélecteurs sont volontairement doublés (`:is(.a.a, .b.b)`) afin de
+   rester prioritaires sur les styles scoped des composants, sans avoir à
+   recourir à `!important`.
+   ===================================================================== */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) {
+    /* Surfaces : hairlines plus fines et ombres à deux niveaux. */
+    --card-border: rgba(16, 35, 63, 0.13);
+    --card-bg: linear-gradient(180deg, #fffffd 0%, #fbf8f1 100%);
+    --card-shadow:
+        0 1px 2px rgba(16, 35, 63, 0.05),
+        0 14px 30px -18px rgba(16, 35, 63, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --card-shadow-hover:
+        0 2px 4px rgba(16, 35, 63, 0.05),
+        0 24px 46px -20px rgba(16, 35, 63, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+    --dash-hairline: rgba(16, 35, 63, 0.08);
+    --dash-gold-line: rgba(198, 161, 91, 0.3);
+}
+
+/* ---------- Cartes principales ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel {
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: none;
+    padding: clamp(20px, 2.2vw, 26px);
+    border-radius: 22px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 161, 91, 0.45) transparent;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel {
+    position: relative;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel::before {
+    position: absolute;
+    top: 0;
+    right: clamp(20px, 2.2vw, 26px);
+    left: clamp(20px, 2.2vw, 26px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(198, 161, 91, 0.32), rgba(198, 161, 91, 0.2), transparent);
+    content: '';
+    pointer-events: none;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: rgba(198, 161, 91, 0.45);
+    background-clip: content-box;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .hero-card {
+    border-color: rgba(198, 161, 91, 0.28);
+    box-shadow:
+        0 1px 2px rgba(16, 35, 63, 0.04),
+        0 26px 58px -28px rgba(16, 35, 63, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .hero-card h1 {
+    color: var(--sp-navy);
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel h2 {
+    color: var(--sp-navy);
+    font-size: clamp(1.28rem, 1.7vw, 1.5rem);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+/* ---------- Étiquettes éditoriales ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.eyebrow, .mini-label) {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.155em;
+    color: var(--sp-gold-dark);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.eyebrow, .mini-label)::before {
+    width: 18px;
+    height: 1px;
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, rgba(198, 161, 91, 0.12), rgba(198, 161, 91, 0.9));
+    content: '';
+}
+
+/* ---------- En-têtes de cartes ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel-head {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--dash-hairline);
+    margin-bottom: 18px;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel-head .icon-button {
+    width: 2.5rem !important;
+    min-width: 2.5rem !important;
+    height: 2.5rem;
+    border-radius: 13px;
+    border: 1px solid rgba(198, 161, 91, 0.45);
+    background: linear-gradient(150deg, #193353, #10233f 78%);
+    box-shadow:
+        0 8px 18px -10px rgba(16, 35, 63, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel-head .icon-button:hover:not(:disabled) {
+    background: linear-gradient(150deg, #21406a, #142a4a 78%);
+    box-shadow:
+        0 12px 24px -12px rgba(16, 35, 63, 0.6),
+        0 0 0 4px rgba(198, 161, 91, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transform: translateY(-1px);
+}
+
+/* ---------- Cartes de statistiques ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .stat-card {
+    padding: 22px 22px 20px 26px;
+    border-color: var(--card-border);
+    isolation: isolate;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .stat-card::before {
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 0;
+    z-index: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, rgba(198, 161, 91, 0.9), rgba(198, 161, 91, 0.12));
+    content: '';
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .stat-card.dark::before {
+    background: linear-gradient(180deg, #f0d49b, rgba(240, 212, 155, 0.22));
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .stat-label {
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.165em;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .stat-card strong {
+    margin-top: 6px;
+    font-size: clamp(1.85rem, 2.6vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .stat-card p {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--dash-hairline);
+    font-size: 0.86rem;
+    line-height: 1.42;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .stat-card.dark p {
+    border-top-color: rgba(255, 253, 248, 0.18);
+}
+
+/* ---------- Cartes de liste et lignes de paiement ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.record-card, .student-card, .payment-row, .fee-child-card) {
+    border: 1px solid var(--card-border);
+    background: linear-gradient(180deg, #fffffd, #fbf8f1);
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.04), 0 6px 16px -12px rgba(16, 35, 63, 0.16);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.record-card, .student-card, .payment-row, .fee-child-card):hover {
+    border-color: rgba(198, 161, 91, 0.42);
+    box-shadow: 0 2px 6px rgba(16, 35, 63, 0.05), 0 16px 30px -18px rgba(16, 35, 63, 0.22);
+    transform: translateY(-2px);
+}
+
+/* ---------- Barres de filtres ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.list-toolbar, .student-toolbar, .fees-toolbar, .list-pagination) {
+    border: 1px solid var(--dash-gold-line);
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.96), rgba(247, 242, 232, 0.86));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .chip {
+    padding: 5px 11px;
+    border: 1px solid rgba(198, 161, 91, 0.34);
+    background: rgba(255, 253, 248, 0.75);
+    color: var(--sp-gold-dark);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.list-toolbar, .student-toolbar, .fees-toolbar) .icon-button {
+    width: 2.875rem !important;
+    min-width: 2.875rem !important;
+    height: 2.875rem;
+    border-radius: 12px;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.list-toolbar, .student-toolbar, .fees-toolbar) .chip {
+    margin-left: auto;
+    min-height: 2.25rem;
+}
+
+/* ---------- Champs de formulaire ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(input, select, textarea) {
+    border: 1px solid #ded5c5;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #fffefb;
+    box-shadow: inset 0 1px 2px rgba(16, 35, 63, 0.045);
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(input, select, textarea):hover:not(:disabled) {
+    border-color: rgba(198, 161, 91, 0.55);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(input, select, textarea):focus {
+    outline: none;
+    border-color: var(--sp-gold);
+    background: #fff;
+    box-shadow:
+        0 0 0 4px rgba(198, 161, 91, 0.16),
+        inset 0 1px 2px rgba(16, 35, 63, 0.045);
+}
+
+@media (forced-colors: active) {
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(input, select, textarea):focus {
+        outline: 2px solid CanvasText;
+        outline-offset: 1px;
+    }
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(input, select, textarea):disabled {
+    border-color: rgba(16, 35, 63, 0.1);
+    background: #f3eee4;
+    box-shadow: none;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(input, textarea)::placeholder {
+    color: rgba(116, 107, 93, 0.72);
+}
+
+/* ---------- Tableaux ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .table-shell {
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: #fffefb;
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.04), 0 10px 24px -18px rgba(16, 35, 63, 0.18);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 161, 91, 0.55) transparent;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .table-shell::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .table-shell::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: rgba(198, 161, 91, 0.55);
+    background-clip: content-box;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .table-shell thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 1px solid var(--dash-gold-line);
+    background: #f7f2e8;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .table-shell td {
+    padding-top: 13px;
+    padding-bottom: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- États vides ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .empty-state {
+    padding: 18px 16px;
+    border: 1px dashed rgba(198, 161, 91, 0.32);
+    border-radius: 14px;
+    background: rgba(247, 242, 232, 0.42);
+    color: var(--sp-muted);
+    font-size: 0.87rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .empty-state.small {
+    padding: 12px 14px;
+    font-size: 0.82rem;
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .empty-state + .empty-state {
+    margin-top: 12px;
+}
+
+/* ---------- Messages de retour ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .feedback-banner {
+    border-left: 3px solid currentColor;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ---------- Boutons ---------- */
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .primary-button {
+    box-shadow:
+        0 10px 22px -12px rgba(16, 35, 63, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .primary-button:hover:not(:disabled) {
+    box-shadow:
+        0 16px 30px -14px rgba(16, 35, 63, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.secondary-button, .ghost-button) {
+    box-shadow: 0 1px 2px rgba(16, 35, 63, 0.04);
+}
+
+body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.secondary-button, .ghost-button):hover:not(:disabled) {
+    border-color: rgba(198, 161, 91, 0.6);
+    box-shadow: 0 6px 14px -8px rgba(16, 35, 63, 0.2);
+}
+
+/* ---------- Apparition orchestrée des cartes ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.stats-grid, .content-grid) > * {
+        animation: sp-card-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.stats-grid, .content-grid) > :nth-child(2) {
+        animation-delay: 45ms;
+    }
+
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.stats-grid, .content-grid) > :nth-child(3) {
+        animation-delay: 90ms;
+    }
+
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.stats-grid, .content-grid) > :nth-child(4) {
+        animation-delay: 135ms;
+    }
+
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.stats-grid, .content-grid) > :nth-child(n + 5) {
+        animation-delay: 180ms;
+    }
+}
+
+@keyframes sp-card-rise {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) :is(.stats-grid, .content-grid) > * {
+        animation: none;
+    }
+}
+
+/* Sur mobile, les cartes ne conservent pas leur hauteur fixe : elles
+   s'ajustent au contenu et ne défilent qu'au-delà de 420 px. */
+@media (max-width: 760px) {
+    body :is(.parent-shell.parent-shell, .dashboard-shell.dashboard-shell, .settings-shell.settings-shell, .students-shell.students-shell, .invoices-shell.invoices-shell, .fees-shell.fees-shell, .journal-shell.journal-shell, .reminders-shell.reminders-shell, .reports-shell.reports-shell, .receipts-shell.receipts-shell) .panel {
+        height: auto;
+        max-height: 420px;
+    }
+}

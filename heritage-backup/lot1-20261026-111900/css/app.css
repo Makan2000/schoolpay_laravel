@@ -1,0 +1,56 @@
+:root {
+    --sp-ivory: #f7f2e8;
+    --sp-ivory-soft: #fbf8f1;
+    --sp-paper: #fffdf8;
+    --sp-navy: #10233f;
+    --sp-navy-soft: #1b3558;
+    --sp-gold: #c6a15b;
+    --sp-gold-dark: #8a6a2f;
+    --sp-gold-soft: rgba(198, 161, 91, 0.16);
+    --sp-ink: #14233b;
+    --sp-muted: #746b5d;
+    --sp-line: rgba(16, 35, 63, 0.12);
+    --sp-line-soft: rgba(16, 35, 63, 0.08);
+    --sp-green: #1f6f5c;
+    --sp-green-soft: #e7f1ea;
+    --sp-red: #b33a2b;
+    --sp-red-soft: #fdecea;
+    --sp-shadow: 0 22px 60px rgba(16, 35, 63, 0.09);
+    --sp-shadow-soft: 0 12px 28px rgba(16, 35, 63, 0.06);
+    --sp-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--sp-ink);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(198, 161, 91, 0.18), transparent 28%),
+        radial-gradient(circle at 88% 92%, rgba(16, 35, 63, 0.08), transparent 30%),
+        linear-gradient(135deg, #fbf8f1 0%, #f4efe5 55%, #efe7d9 100%);
+    color: var(--sp-ink);
+}
+
+::selection {
+    background: rgba(198, 161, 91, 0.28);
+    color: var(--sp-navy);
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}

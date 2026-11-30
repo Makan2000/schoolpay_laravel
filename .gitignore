@@ -1,0 +1,39 @@
+# Dépendances
+/vendor
+/node_modules
+
+# Build frontend
+/public/build
+/public/hot
+/public/storage
+
+# Environnement
+.env
+.env.*
+!.env.example
+
+# PHP / tests
+/.phpunit.cache
+/.phpunit.result.cache
+.phpunit.result.cache
+/coverage
+*.log
+
+# Laravel
+/bootstrap/cache/*.php
+/storage/*.key
+
+# Base SQLite locale
+/database/*.sqlite
+/database/*.sqlite-journal
+
+# IDE / système
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db
+
+# Divers
+npm-debug.log
+yarn-error.log
+/.history

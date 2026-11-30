@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('parametres', function (Blueprint $table) {
+            $table->id();
+            $table->string('cle')->unique();
+            $table->text('valeur')->nullable();
+            $table->string('type', 20)->default('string'); // string, int, bool, json
+            $table->string('groupe', 40)->default('general');
+            $table->foreignId('modifie_par')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('parametres');
+    }
+};
